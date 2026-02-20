@@ -1,0 +1,173 @@
+ <!DOCTYPE html>
+<html lang=pt-PT>
+<head>
+<title>Radio Amigos Unidos</title>
+<meta name="description" content="RAU" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+<meta http-equiv=X-UA-Compatible content="IE=Edge"/>
+<meta property="og:title" content="RAU Player" />
+<meta property="og:description" content="RAU" />
+<link rel="icon" type="image/png" href="https://i.imgur.com/nNh98kV.png" sizes="48x48" />
+<link rel="icon" type="image/png" href="https://i.imgur.com/nNh98kV.png" sizes="96x96" />
+<link rel="icon" type="image/png" href="https://i.imgur.com/nNh98kV.png" sizes="144x144" />
+<link rel="icon" type="image/png" href="https://i.imgur.com/nNh98kV.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="https://i.imgur.com/nNh98kV.png" sizes="180x180"/>
+    <style>
+        :root {
+            --c1: #00ff00; --c2: #32cd32; --c3: #00ff7f; --c4: #00ffff; 
+            --c5: #0080ff; --c6: #0000ff; --c7: #7b00ff; --c8: #ff00ff; 
+            --c9: #ff007f; --c10: #ff0000; --c11: #ff4500; --c12: #ffa500; 
+            --c13: #ffd700; --c14: #ffff00;
+            --cor-atual: var(--c1);
+            --smooth-fade: 12s ease-in-out;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            overflow: hidden;
+            background: #080808;
+            font-family: 'Georgia', serif;
+        }
+
+        /* Fundo Aurora */
+        #bg-glow {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0; opacity: 0.65;
+            background: radial-gradient(circle at 50% 50%, var(--cor-atual) 0%, transparent 85%);
+            transition: background var(--smooth-fade);
+            filter: blur(60px);
+        }
+
+        /* TEXTO NO FUNDO - Pequeno e Dinâmico */
+        .footer-name {
+            position: fixed;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            z-index: 10;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 5px;
+            color: var(--cor-atual);
+            text-shadow: 0 0 10px var(--cor-atual), 1px 1px 3px #000;
+            transition: color var(--smooth-fade), text-shadow var(--smooth-fade);
+            text-transform: uppercase;
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        #effects-layer {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 15; pointer-events: none;
+        }
+
+        .note {
+            position: absolute; bottom: -60px; font-size: 28px;
+            filter: drop-shadow(0 0 12px var(--cor-atual));
+            opacity: 0; animation: riseUp linear forwards;
+        }
+
+        @keyframes riseUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-115vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Letreiro Superior */
+        .marquee-container {
+            position: absolute; top: 10%; width: 100%; z-index: 20;
+        }
+
+        .marquee-text {
+            display: inline-block; font-size: 75px; font-weight: 700;
+            font-style: italic; color: var(--cor-atual); white-space: nowrap;
+            letter-spacing: 5px; 
+            text-shadow: 3px 3px 10px rgba(0,0,0,1), 0 0 35px var(--cor-atual);
+            animation: rightToLeft 35s linear infinite;
+            transition: color var(--smooth-fade);
+        }
+
+        @keyframes rightToLeft { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+
+        /* Imagens do Frame - POSIÇÕES FIXAS */
+        .img-left {
+            position: fixed; left: 35px; bottom: 8vh; width: 270px;
+            z-index: 5; animation: float 6s infinite ease-in-out;
+        }
+
+        .img-right {
+            position: fixed; right: 35px; bottom: 8vh; width: 300px;
+            z-index: 5; animation: float 6s infinite ease-in-out;
+        }
+
+        /* Ajuste na Imagem Central para não descer */
+        .img-center {
+            position: fixed; 
+            left: 50%; 
+            top: 38%; /* Subida estratégica para compensar o xat */
+            transform: translate(-50%, -50%);
+            width: 330px; 
+            z-index: 1; 
+            opacity: 0.55;
+            animation: float-center 8s infinite ease-in-out;
+        }
+
+        .img-left img, .img-right img, .img-center img {
+            width: 100%; height: auto;
+            filter: drop-shadow(0 0 25px var(--cor-atual));
+            transition: filter var(--smooth-fade);
+        }
+
+        .img-left img, .img-right img {
+            -webkit-box-reflect: below 2px linear-gradient(transparent, rgba(255,255,255,0.1));
+        }
+
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        @keyframes float-center { 0%, 100% { transform: translate(-50%, -50%) scale(1); } 50% { transform: translate(-50%, -52%) scale(1.03); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="bg-glow"></div>
+    <div id="effects-layer"></div>
+
+    <div class="marquee-container">
+        <div class="marquee-text">Rádio Dos Amigos Unidos</div>
+    </div>
+
+    <div class="img-left"><img src="https://xatimg.com/image/0UT4kUjp4BiG.gif"></div>
+    <div class="img-center"><img src="https://xatimg.com/image/H9P0yLDDt7hR.png"></div>
+    <div class="img-right"><img src="https://xatimg.com/image/rrwjpsTJ5FOE.gif"></div>
+
+    <div class="footer-name">Rádio Dos Amigos Unidos</div>
+
+    <script>
+        const listaCores = ['var(--c1)', 'var(--c2)', 'var(--c3)', 'var(--c4)', 'var(--c5)', 'var(--c6)', 'var(--c7)', 'var(--c8)', 'var(--c9)', 'var(--c10)', 'var(--c11)', 'var(--c12)', 'var(--c13)', 'var(--c14)'];
+        let pointer = 0;
+
+        function updateColors() {
+            document.documentElement.style.setProperty('--cor-atual', listaCores[pointer]);
+            pointer = (pointer + 1) % listaCores.length;
+        }
+
+        function spawnNotes() {
+            const container = document.getElementById('effects-layer');
+            const note = document.createElement('span');
+            note.className = 'note';
+            note.innerHTML = ['♪', '♫', '🎶', '𝄞'][Math.floor(Math.random() * 4)];
+            note.style.left = Math.random() * 100 + "vw";
+            note.style.color = "var(--cor-atual)";
+            const dur = Math.random() * 5 + 10;
+            note.style.animationDuration = dur + "s";
+            container.appendChild(note);
+            setTimeout(() => note.remove(), dur * 1000);
+        }
+
+        setInterval(updateColors, 5500);
+        setInterval(spawnNotes, 450);
+        updateColors();
+    </script>
+</body>
+</html>
